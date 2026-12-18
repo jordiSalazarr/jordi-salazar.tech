@@ -12,7 +12,7 @@
 
   {{- /* Optional cover: the first entry of `images` in front matter (also used for link previews) */}}
   {{- with .Params.images }}{{ with index . 0 }}
-  <img class="cover" src="{{ . | relURL }}" alt="" loading="eager">
+  <img class="cover" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" loading="eager">
   {{- end }}{{ end }}
 
   <div class="prose">
