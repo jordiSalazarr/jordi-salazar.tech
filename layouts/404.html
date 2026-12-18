@@ -1,0 +1,9 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>Page not found</h1>
+</header>
+<div class="prose">
+  <p>No page lives at this address. It may have moved, or the link may have a typo.</p>
+  <p><a href="{{ "/" | relURL }}">Go to the home page</a> or browse <a href="{{ "/articles/" | relURL }}">all writing</a>.</p>
+</div>
+{{ end }}

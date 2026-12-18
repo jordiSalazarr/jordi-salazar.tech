@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-head">
+    <h1>{{ .Title }}</h1>
+    <p class="post-meta">
+      <span>{{ .Params.author }}</span>
+      {{ with .Params.rating }}<span>Rated {{ . }}/5</span>{{ end }}
+      {{ with .Params.difficulty }}<span>{{ . }} read</span>{{ end }}
+    </p>
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  <p class="tags"><a href="{{ "/books/" | relURL }}">All book reviews</a></p>
+</article>
+{{ end }}

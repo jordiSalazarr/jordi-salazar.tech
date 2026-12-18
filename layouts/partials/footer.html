@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <p>© {{ now.Year }} {{ site.Title }}</p>
+  <ul>
+    {{ with site.Params.linkedin }}<li><a href="{{ . }}" rel="me">LinkedIn</a></li>{{ end }}
+    {{ with site.Params.github }}<li><a href="{{ . }}" rel="me">GitHub</a></li>{{ end }}
+    {{ with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">RSS feed</a></li>{{ end }}
+  </ul>
+</footer>

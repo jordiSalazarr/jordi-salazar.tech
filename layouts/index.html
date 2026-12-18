@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="intro">
+  <h1 class="thesis">{{ site.Params.thesis }}</h1>
+  <p class="intro-body">{{ site.Params.intro }}</p>
+</section>
+
+<section class="writing" aria-labelledby="writing-title">
+  <h2 id="writing-title">Writing</h2>
+  {{- $posts := where site.RegularPages "Section" "articles" }}
+  {{- if $posts }}
+  <ol class="post-list" reversed>
+    {{- range $posts.ByDate.Reverse }}
+    {{ partial "post-item.html" . }}
+    {{- end }}
+  </ol>
+  {{- else }}
+  <p class="empty">The first article is on its way. Subscribe below to get it by email.</p>
+  {{- end }}
+</section>
+
+{{ partial "newsletter.html" . }}
+{{ end }}

@@ -1,0 +1,33 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-head">
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "articles" }}
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+      <span>{{ .ReadingTime }} min read</span>
+    </p>
+    {{- end }}
+  </header>
+
+  {{- /* Optional cover: the first entry of `images` in front matter (also used for link previews) */}}
+  {{- with .Params.images }}{{ with index . 0 }}
+  <img class="cover" src="{{ . | relURL }}" alt="" loading="eager">
+  {{- end }}{{ end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- if eq .Section "articles" }}
+  {{ partial "revisions.html" . }}
+  {{- with .GetTerms "tags" }}
+  <p class="tags">Filed under
+    {{- range $i, $t := . }}{{ if $i }},{{ end }} <a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+  </p>
+  {{- end }}
+  {{- end }}
+</article>
+
+{{ if eq .Section "articles" }}{{ partial "newsletter.html" . }}{{ end }}
+{{ end }}

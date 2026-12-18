@@ -1,0 +1,23 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</header>
+
+{{- with .Pages.ByDate.Reverse }}
+<ol class="book-list">
+  {{- range . }}
+  <li class="book-item">
+    <div>{{ with .Params.cover }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}</div>
+    <div>
+      <a class="book-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <p class="book-meta">{{ .Params.author }}{{ with .Params.rating }}. Rated {{ . }}/5{{ end }}{{ with .Params.difficulty }}. {{ . }} read{{ end }}</p>
+      {{ with .Description }}<p class="book-summary">{{ . }}</p>{{ end }}
+    </div>
+  </li>
+  {{- end }}
+</ol>
+{{- else }}
+<p class="empty">No reviews yet.</p>
+{{- end }}
+{{ end }}

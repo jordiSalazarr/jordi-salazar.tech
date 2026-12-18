@@ -1,0 +1,18 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+</header>
+
+{{- $pages := .Paginator.Pages }}
+{{- if $pages }}
+<ol class="post-list">
+  {{- range $pages }}
+  {{ partial "post-item.html" . }}
+  {{- end }}
+</ol>
+{{ template "_internal/pagination.html" . }}
+{{- else }}
+<p class="empty">Nothing here yet.</p>
+{{- end }}
+{{ end }}

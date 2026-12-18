@@ -1,0 +1,13 @@
+{{ with site.Params.newsletter.buttondown -}}
+<section class="subscribe" aria-labelledby="subscribe-title">
+  <h2 id="subscribe-title">Get new articles by email</h2>
+  <p>One email when an article is published. Nothing else, and you can unsubscribe at any time.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}" method="post" class="subscribe-form">
+    <label for="subscribe-email">Email address</label>
+    <div class="subscribe-row">
+      <input type="email" name="email" id="subscribe-email" autocomplete="email" required>
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
+</section>
+{{- end }}

@@ -1,0 +1,12 @@
+<header class="site-header">
+  <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <nav aria-label="Main">
+    <ul>
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+      {{- $active := or ($current.IsMenuCurrent "main" .) (and (eq .Identifier "writing") (eq $current.Section "articles")) }}
+      <li><a href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+</header>

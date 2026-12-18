@@ -1,0 +1,44 @@
+{{- /*
+  Revision history, like a controlled document.
+  Add entries in a post's front matter:
+
+  revisions:
+    - version: "1.1"
+      date: "2027-02-03"
+      change: "Corrected the Part 11 clause reference"
+      reason: "Reader pointed out §11.10(e), not §11.10(c)"
+
+  With no entries, the table shows the first publication only.
+*/ -}}
+<section class="revisions" aria-labelledby="revisions-title">
+  <h2 id="revisions-title">Revision history</h2>
+  <p>Every change to this article is recorded here, with the reason for it.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Version</th>
+          <th scope="col">Date</th>
+          <th scope="col">Change</th>
+          <th scope="col">Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1.0</td>
+          <td><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></td>
+          <td>First published</td>
+          <td>Initial release</td>
+        </tr>
+        {{- range .Params.revisions }}
+        <tr>
+          <td>{{ .version }}</td>
+          <td><time datetime="{{ .date }}">{{ .date }}</time></td>
+          <td>{{ .change }}</td>
+          <td>{{ .reason }}</td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+</section>

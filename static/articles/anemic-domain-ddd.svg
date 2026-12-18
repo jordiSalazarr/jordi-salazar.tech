@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1a14"/>
+      <stop offset="100%" stop-color="#0d1f1a"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.06" stroke="#34d399" stroke-width="0.5">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="500" x2="1200" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600"/>
+    <line x1="800" y1="0" x2="800" y2="600"/>
+    <line x1="1000" y1="0" x2="1000" y2="600"/>
+  </g>
+
+  <!-- Background orbs -->
+  <circle cx="150" cy="300" r="140" fill="#ef4444" opacity="0.04" filter="url(#softGlow)"/>
+  <circle cx="1050" cy="300" r="140" fill="#34d399" opacity="0.04" filter="url(#softGlow)"/>
+  <circle cx="600" cy="100" r="80" fill="#f59e0b" opacity="0.03" filter="url(#softGlow)"/>
+
+  <!-- Title -->
+  <text x="600" y="60" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">Anemic vs Rich Domain Model</text>
+  <text x="600" y="88" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="13" opacity="0.7">Domain-Driven Design · Vaughn Vernon</text>
+
+  <!-- Divider -->
+  <line x1="600" y1="120" x2="600" y2="580" stroke="#34d399" stroke-width="1" opacity="0.15" stroke-dasharray="6,4"/>
+  <text x="600" y="115" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="10" opacity="0.4">vs</text>
+
+  <!-- LEFT SIDE: Anemic Model -->
+  <text x="300" y="140" text-anchor="middle" fill="#ef4444" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Anemic Model</text>
+  <text x="300" y="158" text-anchor="middle" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.5">antipattern</text>
+
+  <!-- Anemic Entity Box -->
+  <g transform="translate(130, 180)">
+    <rect width="340" height="150" rx="12" fill="#1a0808" stroke="#ef4444" stroke-width="1.5" opacity="0.9"/>
+    <rect width="340" height="150" rx="12" fill="url(#red)" opacity="0.05"/>
+    <text x="170" y="28" text-anchor="middle" fill="#ef4444" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Order (Entity)</text>
+    <line x1="20" y1="38" x2="320" y2="38" stroke="#ef4444" stroke-width="0.5" opacity="0.3"/>
+    <text x="30" y="58" fill="#fca5a5" font-family="monospace" font-size="11">- id: String</text>
+    <text x="30" y="75" fill="#fca5a5" font-family="monospace" font-size="11">- status: String</text>
+    <text x="30" y="92" fill="#fca5a5" font-family="monospace" font-size="11">- total: BigDecimal</text>
+    <line x1="20" y1="102" x2="320" y2="102" stroke="#ef4444" stroke-width="0.5" opacity="0.3"/>
+    <text x="30" y="120" fill="#fca5a5" font-family="monospace" font-size="11" opacity="0.6">+ getStatus()</text>
+    <text x="30" y="137" fill="#fca5a5" font-family="monospace" font-size="11" opacity="0.6">+ setStatus(s)</text>
+    <!-- X mark - no behavior -->
+    <text x="280" y="130" fill="#ef4444" font-family="system-ui" font-size="20" opacity="0.6">no logic</text>
+  </g>
+
+  <!-- Anemic Service Box -->
+  <g transform="translate(130, 360)">
+    <rect width="340" height="170" rx="12" fill="#1a0f05" stroke="#f59e0b" stroke-width="1.5" opacity="0.9"/>
+    <rect width="340" height="170" rx="12" fill="url(#gold)" opacity="0.05"/>
+    <text x="170" y="28" text-anchor="middle" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="14" font-weight="600">OrderService</text>
+    <line x1="20" y1="38" x2="320" y2="38" stroke="#f59e0b" stroke-width="0.5" opacity="0.3"/>
+    <text x="30" y="58" fill="#fde68a" font-family="monospace" font-size="10">confirmOrder(order) {</text>
+    <text x="40" y="74" fill="#fde68a" font-family="monospace" font-size="10" opacity="0.7">  if (!order.getStatus()...</text>
+    <text x="40" y="90" fill="#fde68a" font-family="monospace" font-size="10" opacity="0.7">  order.setTotal(calc...)</text>
+    <text x="40" y="106" fill="#fde68a" font-family="monospace" font-size="10" opacity="0.7">  order.setStatus("CONF...")</text>
+    <text x="30" y="122" fill="#fde68a" font-family="monospace" font-size="10">}</text>
+    <text x="30" y="142" fill="#fde68a" font-family="monospace" font-size="10">cancelOrder(order) { ... }</text>
+    <text x="30" y="158" fill="#fde68a" font-family="monospace" font-size="10">calculateTotal(order) { ... }</text>
+  </g>
+
+  <!-- Arrow: service manipulates entity -->
+  <g filter="url(#glow)">
+    <line x1="300" y1="360" x2="300" y2="335" stroke="#f59e0b" stroke-width="2" opacity="0.5"/>
+    <polygon points="294,338 300,328 306,338" fill="#f59e0b" opacity="0.5"/>
+    <text x="315" y="348" fill="#f59e0b" font-family="monospace" font-size="9" opacity="0.5">manipulates</text>
+  </g>
+
+  <!-- RIGHT SIDE: Rich Model -->
+  <text x="900" y="140" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Rich Domain Model</text>
+  <text x="900" y="158" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="10" opacity="0.5">DDD best practice</text>
+
+  <!-- Rich Entity Box -->
+  <g transform="translate(730, 180)">
+    <rect width="340" height="260" rx="12" fill="#0d2818" stroke="#34d399" stroke-width="2" opacity="0.9"/>
+    <rect width="340" height="260" rx="12" fill="url(#emerald)" opacity="0.06"/>
+    <text x="170" y="28" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Order (Aggregate Root)</text>
+    <line x1="20" y1="38" x2="320" y2="38" stroke="#34d399" stroke-width="0.5" opacity="0.3"/>
+    <text x="30" y="58" fill="#6ee7b7" font-family="monospace" font-size="11">- id: OrderId</text>
+    <text x="30" y="75" fill="#6ee7b7" font-family="monospace" font-size="11">- status: OrderStatus</text>
+    <text x="30" y="92" fill="#6ee7b7" font-family="monospace" font-size="11">- total: Money</text>
+    <text x="30" y="109" fill="#6ee7b7" font-family="monospace" font-size="11">- lines: List&lt;OrderLine&gt;</text>
+    <line x1="20" y1="119" x2="320" y2="119" stroke="#34d399" stroke-width="0.5" opacity="0.3"/>
+    <text x="30" y="139" fill="#34d399" font-family="monospace" font-size="11" font-weight="600">+ confirm()</text>
+    <text x="30" y="156" fill="#34d399" font-family="monospace" font-size="11" font-weight="600">+ cancel(reason)</text>
+    <text x="30" y="173" fill="#34d399" font-family="monospace" font-size="11" font-weight="600">+ addLine(product, qty)</text>
+    <text x="30" y="190" fill="#6ee7b7" font-family="monospace" font-size="11" opacity="0.6">- calculateTotal()</text>
+    <text x="30" y="207" fill="#6ee7b7" font-family="monospace" font-size="11" opacity="0.6">- validateInvariants()</text>
+    <!-- Check mark -->
+    <text x="260" y="180" fill="#34d399" font-family="system-ui" font-size="14" opacity="0.6">behavior +</text>
+    <text x="260" y="198" fill="#34d399" font-family="system-ui" font-size="14" opacity="0.6">invariants</text>
+
+    <!-- Value Objects labels -->
+    <g transform="translate(20, 220)">
+      <rect width="85" height="24" rx="6" fill="#34d399" opacity="0.12"/>
+      <text x="42" y="16" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">OrderId</text>
+    </g>
+    <g transform="translate(115, 220)">
+      <rect width="85" height="24" rx="6" fill="#34d399" opacity="0.12"/>
+      <text x="42" y="16" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">Money</text>
+    </g>
+    <g transform="translate(210, 220)">
+      <rect width="110" height="24" rx="6" fill="#34d399" opacity="0.12"/>
+      <text x="55" y="16" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9">OrderStatus</text>
+    </g>
+  </g>
+
+  <!-- Rich Application Service Box (thin) -->
+  <g transform="translate(730, 470)">
+    <rect width="340" height="90" rx="12" fill="#1a0f05" stroke="#f59e0b" stroke-width="1" opacity="0.7"/>
+    <rect width="340" height="90" rx="12" fill="url(#gold)" opacity="0.04"/>
+    <text x="170" y="24" text-anchor="middle" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Application Service</text>
+    <line x1="20" y1="34" x2="320" y2="34" stroke="#f59e0b" stroke-width="0.5" opacity="0.3"/>
+    <text x="30" y="52" fill="#fde68a" font-family="monospace" font-size="10">order = repo.find(id)</text>
+    <text x="30" y="68" fill="#fde68a" font-family="monospace" font-size="10" font-weight="600">order.confirm()</text>
+    <text x="195" y="68" fill="#34d399" font-family="monospace" font-size="9" opacity="0.7">// delegates!</text>
+    <text x="30" y="84" fill="#fde68a" font-family="monospace" font-size="10">repo.save(order)</text>
+  </g>
+
+  <!-- Arrow: service delegates to entity -->
+  <g filter="url(#glow)">
+    <line x1="900" y1="470" x2="900" y2="445" stroke="#34d399" stroke-width="2" opacity="0.5"/>
+    <polygon points="894,448 900,438 906,448" fill="#34d399" opacity="0.5"/>
+    <text x="915" y="458" fill="#34d399" font-family="monospace" font-size="9" opacity="0.5">delegates</text>
+  </g>
+</svg>

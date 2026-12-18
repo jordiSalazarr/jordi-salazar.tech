@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1a14"/>
+      <stop offset="100%" stop-color="#0d1f1a"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- Subtle grid -->
+  <g opacity="0.05" stroke="#34d399" stroke-width="0.5">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="500" x2="1200" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600"/>
+    <line x1="800" y1="0" x2="800" y2="600"/>
+    <line x1="1000" y1="0" x2="1000" y2="600"/>
+  </g>
+
+  <!-- Background orbs -->
+  <circle cx="200" cy="200" r="120" fill="#ef4444" opacity="0.04" filter="url(#softGlow)"/>
+  <circle cx="1000" cy="350" r="140" fill="#34d399" opacity="0.05" filter="url(#softGlow)"/>
+  <circle cx="600" cy="150" r="90" fill="#f59e0b" opacity="0.03" filter="url(#softGlow)"/>
+
+  <!-- Title -->
+  <text x="600" y="55" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.5">Evaluación Neurocognitiva</text>
+  <text x="600" y="82" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="13" opacity="0.7">NeuroSuite · de 12 meses a 12 minutos</text>
+
+  <!-- LEFT: Traditional Process (red/amber) -->
+  <text x="280" y="125" text-anchor="middle" fill="#ef4444" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Proceso Tradicional</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(80, 145)">
+    <rect width="400" height="38" rx="8" fill="#1a0808" stroke="#ef4444" stroke-width="1" opacity="0.7"/>
+    <circle cx="22" cy="19" r="10" fill="#ef4444" opacity="0.2"/>
+    <text x="22" y="23" text-anchor="middle" fill="#ef4444" font-family="system-ui" font-size="11" font-weight="700">1</text>
+    <text x="42" y="23" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">Diagnóstico → Derivación a especialista</text>
+    <text x="370" y="23" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.6">semanas</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(80, 190)">
+    <rect width="400" height="38" rx="8" fill="#1a0808" stroke="#ef4444" stroke-width="1" opacity="0.7"/>
+    <circle cx="22" cy="19" r="10" fill="#ef4444" opacity="0.2"/>
+    <text x="22" y="23" text-anchor="middle" fill="#ef4444" font-family="system-ui" font-size="11" font-weight="700">2</text>
+    <text x="42" y="23" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">Espera para cita presencial</text>
+    <text x="370" y="23" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.6">semanas</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(80, 235)">
+    <rect width="400" height="38" rx="8" fill="#1a0808" stroke="#ef4444" stroke-width="1" opacity="0.7"/>
+    <circle cx="22" cy="19" r="10" fill="#ef4444" opacity="0.2"/>
+    <text x="22" y="23" text-anchor="middle" fill="#ef4444" font-family="system-ui" font-size="11" font-weight="700">3</text>
+    <text x="42" y="23" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">Tests cognitivos en papel (clínica)</text>
+    <text x="370" y="23" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.6">1 día</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(80, 280)">
+    <rect width="400" height="38" rx="8" fill="#1a0808" stroke="#ef4444" stroke-width="1" opacity="0.7"/>
+    <circle cx="22" cy="19" r="10" fill="#ef4444" opacity="0.2"/>
+    <text x="22" y="23" text-anchor="middle" fill="#ef4444" font-family="system-ui" font-size="11" font-weight="700">4</text>
+    <text x="42" y="23" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">Envío a experto externo para corrección</text>
+    <text x="370" y="23" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.6">días</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(80, 325)">
+    <rect width="400" height="38" rx="8" fill="#1a0808" stroke="#ef4444" stroke-width="1" opacity="0.7"/>
+    <circle cx="22" cy="19" r="10" fill="#ef4444" opacity="0.2"/>
+    <text x="22" y="23" text-anchor="middle" fill="#ef4444" font-family="system-ui" font-size="11" font-weight="700">5</text>
+    <text x="42" y="23" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">Revisión manual del experto</text>
+    <text x="370" y="23" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.6">semanas</text>
+  </g>
+
+  <!-- Step 6 -->
+  <g transform="translate(80, 370)">
+    <rect width="400" height="38" rx="8" fill="#1a0808" stroke="#ef4444" stroke-width="1" opacity="0.7"/>
+    <circle cx="22" cy="19" r="10" fill="#ef4444" opacity="0.2"/>
+    <text x="22" y="23" text-anchor="middle" fill="#ef4444" font-family="system-ui" font-size="11" font-weight="700">6</text>
+    <text x="42" y="23" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">Resultados vuelven al médico</text>
+    <text x="370" y="23" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.6">variable</text>
+  </g>
+
+  <!-- Step 7 -->
+  <g transform="translate(80, 415)">
+    <rect width="400" height="38" rx="8" fill="#1a0808" stroke="#ef4444" stroke-width="1" opacity="0.7"/>
+    <circle cx="22" cy="19" r="10" fill="#ef4444" opacity="0.2"/>
+    <text x="22" y="23" text-anchor="middle" fill="#ef4444" font-family="system-ui" font-size="11" font-weight="700">7</text>
+    <text x="42" y="23" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="12">Segunda cita → Comunicar resultados</text>
+    <text x="370" y="23" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="10" opacity="0.6">semanas</text>
+  </g>
+
+  <!-- Total traditional -->
+  <g transform="translate(80, 470)">
+    <rect width="400" height="44" rx="10" fill="#ef4444" opacity="0.1" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="200" y="20" text-anchor="middle" fill="#ef4444" font-family="monospace" font-size="22" font-weight="700">~12 MESES</text>
+    <text x="200" y="37" text-anchor="middle" fill="#fca5a5" font-family="system-ui" font-size="11" opacity="0.6">sin plan de tratamiento</text>
+  </g>
+
+  <!-- Arrow between sides -->
+  <g transform="translate(540, 300)">
+    <line x1="0" y1="0" x2="100" y2="0" stroke="#f59e0b" stroke-width="2.5" filter="url(#glow)"/>
+    <polygon points="95,-6 108,0 95,6" fill="#f59e0b"/>
+    <text x="54" y="-12" text-anchor="middle" fill="#f59e0b" font-family="system-ui" font-size="11" font-weight="600">NeuroSuite</text>
+  </g>
+
+  <!-- RIGHT: NeuroSuite Process (emerald) -->
+  <text x="900" y="125" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Con NeuroSuite</text>
+
+  <!-- NS Step 1 -->
+  <g transform="translate(700, 160)">
+    <rect width="400" height="52" rx="10" fill="#0d2818" stroke="#34d399" stroke-width="1.5" opacity="0.9"/>
+    <rect width="400" height="52" rx="10" fill="url(#emerald)" opacity="0.05"/>
+    <circle cx="26" cy="26" r="12" fill="#34d399" opacity="0.2"/>
+    <text x="26" y="30" text-anchor="middle" fill="#34d399" font-family="system-ui" font-size="13" font-weight="700">1</text>
+    <text x="50" y="22" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Médico asigna evaluación</text>
+    <text x="50" y="40" fill="#6ee7b7" font-family="monospace" font-size="10" opacity="0.6">desde su panel · 1 clic</text>
+  </g>
+
+  <!-- NS Step 2 -->
+  <g transform="translate(700, 230)">
+    <rect width="400" height="52" rx="10" fill="#0d2818" stroke="#34d399" stroke-width="1.5" opacity="0.9"/>
+    <rect width="400" height="52" rx="10" fill="url(#emerald)" opacity="0.05"/>
+    <circle cx="26" cy="26" r="12" fill="#34d399" opacity="0.2"/>
+    <text x="26" y="30" text-anchor="middle" fill="#34d399" font-family="system-ui" font-size="13" font-weight="700">2</text>
+    <text x="50" y="22" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Paciente completa tests en clínica</text>
+    <text x="50" y="40" fill="#6ee7b7" font-family="monospace" font-size="10" opacity="0.6">tablet o PC · misma visita</text>
+  </g>
+
+  <!-- NS Step 3 -->
+  <g transform="translate(700, 300)">
+    <rect width="400" height="52" rx="10" fill="#0d2818" stroke="#34d399" stroke-width="1.5" opacity="0.9"/>
+    <rect width="400" height="52" rx="10" fill="url(#emerald)" opacity="0.05"/>
+    <circle cx="26" cy="26" r="12" fill="#34d399" opacity="0.2"/>
+    <text x="26" y="30" text-anchor="middle" fill="#34d399" font-family="system-ui" font-size="13" font-weight="700">3</text>
+    <text x="50" y="22" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Puntuación automática en tiempo real</text>
+    <text x="50" y="40" fill="#6ee7b7" font-family="monospace" font-size="10" opacity="0.6">sin corrector externo · instantáneo</text>
+  </g>
+
+  <!-- NS Step 4 -->
+  <g transform="translate(700, 370)">
+    <rect width="400" height="52" rx="10" fill="#0d2818" stroke="#34d399" stroke-width="2" opacity="0.9"/>
+    <rect width="400" height="52" rx="10" fill="url(#emerald)" opacity="0.08"/>
+    <circle cx="26" cy="26" r="12" fill="#34d399" opacity="0.3"/>
+    <text x="26" y="30" text-anchor="middle" fill="#34d399" font-family="system-ui" font-size="13" font-weight="700">4</text>
+    <text x="50" y="22" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Resultados inmediatos para el médico</text>
+    <text x="50" y="40" fill="#6ee7b7" font-family="monospace" font-size="10" opacity="0.6">antes de que el paciente salga</text>
+  </g>
+
+  <!-- Total NeuroSuite -->
+  <g transform="translate(700, 470)">
+    <rect width="400" height="44" rx="10" fill="#34d399" opacity="0.12" stroke="#34d399" stroke-width="2"/>
+    <text x="200" y="20" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="22" font-weight="700">~12 MINUTOS</text>
+    <text x="200" y="37" text-anchor="middle" fill="#6ee7b7" font-family="system-ui" font-size="11" opacity="0.6">tratamiento empieza hoy</text>
+  </g>
+
+  <!-- Bottom tagline -->
+  <text x="600" y="565" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" opacity="0.4">Aumentar la productividad es la manera más rápida de tener más médicos disponibles HOY</text>
+</svg>

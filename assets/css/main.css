@@ -1,0 +1,385 @@
+/* Jordi Salazar: a blog that keeps its own audit trail.
+   One family (Charter), one accent (signature-ink blue), cool lab-paper ground. */
+
+:root {
+  --paper: #f6f7f5;
+  --ink: #1b2220;
+  --muted: #58635f;
+  --rule: #c8d0cc;
+  --rule-soft: #e2e7e4;
+  --accent: #22408f;
+  --accent-soft: #e6eaf5;
+  --code-bg: #eceeeb;
+
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Modular scale, ratio 1.25, base 1.125rem */
+  --step--1: 0.9rem;
+  --step-0: 1.125rem;
+  --step-1: 1.406rem;
+  --step-2: 1.758rem;
+  --step-3: 2.197rem;
+  --step-4: 2.747rem;
+
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121816;
+    --ink: #e2e8e5;
+    --muted: #9aa7a2;
+    --rule: #34403c;
+    --rule-soft: #232c29;
+    --accent: #9db3ff;
+    --accent-soft: #1d2640;
+    --code-bg: #1b2321;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Links: signature-ink blue, underline sits low like a pen stroke */
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+}
+.skip:focus { left: 0.5rem; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding: 2rem 0 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-name {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--step-1);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.site-header ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+main { padding: 3rem 0 2rem; }
+
+/* Home */
+.intro { margin-bottom: 3.5rem; }
+.thesis {
+  font-size: var(--step-4);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.intro-body {
+  color: var(--muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 34em;
+}
+
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+
+.writing > h2,
+.revisions h2,
+.subscribe h2 {
+  font-size: var(--step-1);
+  margin: 0 0 1rem;
+}
+
+/* Post list: dates in a fixed column, like entries in a log */
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.post-item {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.post-item time {
+  color: var(--muted);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: var(--step--1);
+  padding-top: 0.2rem;
+}
+.post-item-title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--ink);
+}
+.post-item-title:hover { color: var(--accent); text-decoration: underline; }
+.post-item-body p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+.empty { color: var(--muted); }
+
+/* Page and post headers */
+.page-head, .post-head { margin-bottom: 2.25rem; }
+.page-head h1, .post-head h1 {
+  font-size: var(--step-3);
+  letter-spacing: -0.015em;
+  margin: 0 0 0.75rem;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-variant-numeric: lining-nums;
+}
+.lede { color: var(--muted); font-size: var(--step-1); }
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 2.25rem;
+  border: 1px solid var(--rule-soft);
+}
+
+/* Books: short reviews of software books */
+.book-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.book-item {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.book-item img { width: 100%; height: auto; border: 1px solid var(--rule-soft); }
+.book-item-title { font-weight: 700; font-size: var(--step-1); color: var(--ink); text-decoration: none; }
+.book-item-title:hover { color: var(--accent); text-decoration: underline; }
+.book-meta { margin: 0.2rem 0 0; color: var(--muted); font-size: var(--step--1); font-variant-numeric: lining-nums; }
+.book-item p.book-summary { margin: 0.4rem 0 0; }
+
+/* Long-form text */
+.prose { line-height: 1.65; }
+.prose > * + * { margin-top: 1.15em; }
+.prose p, .prose ul, .prose ol { margin-bottom: 0; }
+.prose h2 {
+  font-size: var(--step-2);
+  margin: 2.4em 0 0;
+}
+.prose h3 {
+  font-size: var(--step-1);
+  margin: 2em 0 0;
+}
+.prose li + li { margin-top: 0.35em; }
+.prose blockquote {
+  margin-left: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+}
+.prose img { max-width: 100%; height: auto; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
+
+code, pre { font-family: var(--mono); font-size: 0.86em; }
+:not(pre) > code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+pre {
+  background: var(--code-bg);
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  border-left: 3px solid var(--rule);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.highlight pre { margin: 0; }
+
+.prose table, .revisions table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.prose th, .prose td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+.prose th { border-bottom-color: var(--rule); }
+
+/* Revision history: the controlled-document block that closes every article */
+.revisions {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 3px double var(--rule);
+}
+.revisions > p {
+  margin: -0.5rem 0 1.25rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.table-scroll { overflow-x: auto; }
+.revisions th {
+  text-align: left;
+  font-weight: 700;
+  padding: 0 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+.revisions td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+}
+.revisions td:first-child,
+.revisions td:nth-child(2) { white-space: nowrap; }
+.revisions td:last-child { color: var(--muted); }
+
+.tags { margin-top: 1.5rem; color: var(--muted); font-size: var(--step--1); }
+
+.terms { list-style: none; padding: 0; margin: 0; }
+.terms li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule-soft); }
+.terms .count { color: var(--muted); font-size: var(--step--1); margin-left: 0.4rem; }
+
+/* Newsletter */
+.subscribe {
+  margin: 4rem 0 1rem;
+  padding: 1.75rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.subscribe > p { margin: 0 0 1rem; color: var(--muted); }
+.subscribe label { display: block; font-size: var(--step--1); margin-bottom: 0.35rem; }
+.subscribe-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.subscribe input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 3px;
+}
+.subscribe button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--paper);
+  cursor: pointer;
+}
+.subscribe button:hover { filter: brightness(1.1); }
+
+/* Pagination (Hugo's built-in markup) */
+.pagination { display: flex; gap: 0.75rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+.pagination .active a { color: var(--ink); text-decoration: none; font-weight: 700; }
+.pagination .disabled a { color: var(--rule); pointer-events: none; }
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.site-footer p { margin: 0; }
+.site-footer ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.site-footer a { color: var(--muted); }
+
+/* Syntax highlighting (Chroma classes), tuned to the palette */
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .cs { color: var(--muted); font-style: italic; }
+.chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .kt { color: var(--accent); font-weight: 600; }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sc, .chroma .se { color: #2f6b3f; }
+.chroma .nf, .chroma .nx { color: var(--ink); font-weight: 600; }
+.chroma .m, .chroma .mi, .chroma .mf { color: #8a4b12; }
+.chroma .o, .chroma .p { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sc, .chroma .se { color: #8fd19e; }
+  .chroma .m, .chroma .mi, .chroma .mf { color: #e3b37a; }
+}
+
+/* Small screens */
+@media (max-width: 36rem) {
+  .thesis { font-size: var(--step-3); }
+  .intro-body { font-size: var(--step-0); }
+  .post-item { grid-template-columns: 1fr; }
+  .page-head h1, .post-head h1 { font-size: var(--step-2); }
+  .subscribe { padding: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

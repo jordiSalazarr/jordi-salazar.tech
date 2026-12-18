@@ -1,0 +1,55 @@
+# Production domain.
+# On GitHub Pages the deploy workflow passes the right URL at build time.
+baseURL = "https://jordi-salazar.tech/"
+locale = "en"
+title = "Jordi Salazar"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 20
+
+[permalinks]
+  articles = "/articles/:slug/"
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[markup.highlight]
+  noClasses = false
+  lineNos = false
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[params]
+  description = "Jordi Salazar writes about domain modeling, event sourcing and audit trails for systems in regulated domains."
+  thesis = "Systems that can explain every change: who did what, when, and why."
+  intro = "I'm Jordi, a senior backend engineer in Barcelona. I write about domain modeling, event sourcing and audit trails for software that has to stand up to an inspection, and about the trade-offs behind real architecture decisions."
+  linkedin = "https://www.linkedin.com/in/jordisalazarbadia/"
+  github = "https://github.com/jordiSalazarr"
+
+  [params.newsletter]
+    # Your Buttondown username. Leave empty to hide the signup form.
+    buttondown = ""
+
+[[menus.main]]
+  identifier = "writing"
+  name = "Writing"
+  url = "/articles/"
+  weight = 1
+
+[[menus.main]]
+  identifier = "books"
+  name = "Books"
+  url = "/books/"
+  weight = 2
+
+[[menus.main]]
+  identifier = "about"
+  name = "About"
+  url = "/about/"
+  weight = 3
